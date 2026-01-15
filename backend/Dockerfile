@@ -8,9 +8,10 @@ ENV PYTHONUNBUFFERED=1
 # Set work directory
 WORKDIR /app
 
-# Install system dependencies with --no-install-recommends to verify memory usage
+# Install system dependencies with --no-install-recommends
+# libgl1 replaced libgl1-mesa-glx in newer Debian versions
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
