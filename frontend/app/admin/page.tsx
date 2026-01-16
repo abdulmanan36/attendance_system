@@ -39,13 +39,11 @@ export default function AdminDashboard() {
         
         // Process recent activity from today's attendance
         const recent = todayAttendance.slice(0, 5).map(record => ({
-          user: {
-            name: record.employee_name,
-            avatar: record.employee_avatar
-          },
-          action: `marked attendance as ${record.status}`,
+          id: record.id,
+          employee: record.employee_name,
+          action: "Marked check-in",
           time: record.check_in_time,
-          type: "attendance"
+          status: record.status // "present" or "late"
         }))
         setActivities(recent)
 

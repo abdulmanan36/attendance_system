@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Clock } from "lucide-react"
 
 interface Activity {
-  id: number
+  id: number | string
   employee: string
   action: string
   time: string
@@ -33,7 +33,7 @@ export function RecentActivity({ activities }: RecentActivityProps) {
               <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center">
                   <span className="text-xs font-medium text-primary">
-                    {activity.employee
+                    {(activity.employee || "User")
                       .split(" ")
                       .map((n) => n[0])
                       .join("")}
